@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCB CRM - Hệ thống quản lý quan hệ khách hàng</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <span class="logo-red-box">T</span>
+                    <span class="logo-text">TCB<span class="logo-highlight">CRM</span></span>
+                </div>
+                <button class="sidebar-close-btn" id="sidebar-close-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="dashboard">
+                        <a href="#dashboard">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Tổng quan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="customers">
+                        <a href="#customers">
+                            <i data-lucide="users"></i>
+                            <span>Khách hàng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="transactions">
+                        <a href="#transactions">
+                            <i data-lucide="arrow-left-right"></i>
+                            <span>Giao dịch</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="tasks">
+                        <a href="#tasks">
+                            <i data-lucide="kanban-square"></i>
+                            <span>Công việc & Leads</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="analytics">
+                        <a href="#analytics">
+                            <i data-lucide="line-chart"></i>
+                            <span>Báo cáo & Phân tích</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="rm-profile">
+                    <div class="avatar">RM</div>
+                    <div class="rm-info">
+                        <span class="rm-name">Trần Minh Hoàng</span>
+                        <span class="rm-role">Senior RM - VIP Sales</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle-btn" id="menu-toggle-btn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="global-search-input" placeholder="Tìm kiếm nhanh khách hàng, số CIF, giao dịch...">
+                        <div id="search-results-dropdown" class="search-results-dropdown hidden"></div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <!-- Notification Bell -->
+                    <div class="notification-container">
+                        <button class="icon-btn" id="notification-btn" title="Thông báo">
+                            <i data-lucide="bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="notification-dropdown hidden" id="notification-dropdown">
+                            <div class="notif-header">
+                                <h3>Thông báo</h3>
+                                <button class="mark-read-btn">Đánh dấu đã đọc</button>
+                            </div>
+                            <div class="notif-list">
+                                <div class="notif-item unread">
+                                    <div class="notif-icon notif-alert"><i data-lucide="alert-triangle"></i></div>
+                                    <div class="notif-content">
+                                        <p>Khách hàng <strong>Nguyễn Văn A</strong> vừa phát sinh giao dịch lớn 5 tỷ VND.</p>
+                                        <span class="notif-time">5 phút trước</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item unread">
+                                    <div class="notif-icon notif-task"><i data-lucide="calendar"></i></div>
+                                    <div class="notif-content">
+                                        <p>Lịch hẹn tư vấn gói vay mua nhà với khách hàng <strong>Phạm Kim Chi</strong> lúc 15:00 hôm nay.</p>
+                                        <span class="notif-time">1 giờ trước</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-icon notif-success"><i data-lucide="check-circle"></i></div>
+                                    <div class="notif-content">
+                                        <p>Hồ sơ vay của <strong>Công ty TNHH Minh Phát</strong> đã được phê duyệt.</p>
+                                        <span class="notif-time">Hôm qua</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Toggle Button -->
+                    <button class="icon-btn" id="theme-toggle-btn" title="Chuyển chế độ Sáng/Tối">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    
+                    <!-- User Profile Dropdown Toggle -->
+                    <div class="user-profile-menu">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="header-avatar" id="profile-dropdown-btn">
+                        <div class="profile-dropdown hidden" id="profile-dropdown">
+                            <div class="profile-header">
+                                <span class="profile-name">Trần Minh Hoàng</span>
+                                <span class="profile-email">hoangtm15@techcombank.com.vn</span>
+                            </div>
+                            <ul class="profile-options">
+                                <li><a href="#profile"><i data-lucide="user"></i>Thông tin cá nhân</a></li>
+                                <li><a href="#settings"><i data-lucide="settings"></i>Cài đặt tài khoản</a></li>
+                                <li class="divider"></li>
+                                <li><a href="#logout" class="logout-link"><i data-lucide="log-out"></i>Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Dynamic Sections -->
+            <main class="content-body">
+                
+                <!-- 1. SECTION: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="page-title">Tổng quan CRM</h1>
+                            <p class="page-subtitle">Xin chào Hoàng, dưới đây là tình hình danh mục khách hàng VIP của bạn hôm nay.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary btn-icon" id="quick-add-transaction-btn">
+                                <i data-lucide="arrow-left-right"></i>
+                                <span>Giao dịch nhanh</span>
+                            </button>
+                            <button class="btn btn-primary btn-icon" id="quick-add-customer-btn">
+                                <i data-lucide="user-plus"></i>
+                                <span>Thêm khách hàng</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon-container stat-blue">
+                                <i data-lucide="wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Tổng AUM Quản lý</span>
+                                <h3 class="stat-value" id="stat-aum">428.5 Tỷ</h3>
+                                <span class="stat-trend trend-up"><i data-lucide="trending-up"></i> +12.4% tháng này</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon-container stat-red">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Tổng số khách hàng</span>
+                                <h3 class="stat-value" id="stat-customers-count">128</h3>
+                                <span class="stat-trend trend-up"><i data-lucide="trending-up"></i> +5 KH mới tuần này</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-container stat-green">
+                                <i data-lucide="arrow-up-right"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Dòng tiền vào (Tháng)</span>
+                                <h3 class="stat-value" id="stat-cashin">32.8 Tỷ</h3>
+                                <span class="stat-trend trend-up"><i data-lucide="trending-up"></i> +8.2% so với tháng trước</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-container stat-gold">
+                                <i data-lucide="award"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Khách hàng VIP (Diamond+)</span>
+                                <h3 class="stat-value" id="stat-vip-count">42</h3>
+                                <span class="stat-trend trend-neutral"><i data-lucide="minus"></i> Ổn định</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts and Secondary Stats -->
+                    <div class="dashboard-grid">
+                        <!-- Chart Area -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Xu hướng tài sản quản lý (AUM)</h2>
+                                <div class="card-actions">
+                                    <select class="select-sm" id="aum-chart-filter">
+                                        <option value="6">6 tháng gần nhất</option>
+                                        <option value="12">12 tháng gần nhất</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body chart-container-wrapper">
+                                <canvas id="aumTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- VIP Segment Distribution -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Phân khúc khách hàng</h2>
+                            </div>
+                            <div class="card-body doughnut-chart-container">
+                                <canvas id="vipSegmentChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Grid: Recent Transactions & Urgent Tasks -->
+                    <div class="dashboard-grid">
+                        <!-- Recent Transactions -->
+                        <div class="card table-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Giao dịch lớn gần đây</h2>
+                                <a href="#transactions" class="view-all-link text-red link-tab-switch" data-tab-target="transactions">Xem tất cả</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="data-table" id="dashboard-transactions-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Khách hàng</th>
+                                                <th>Loại</th>
+                                                <th>Số tiền</th>
+                                                <th>Thời gian</th>
+                                                <th>Trạng thái</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamically injected -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Urgent Tasks / Interactions -->
+                        <div class="card list-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Công việc ưu tiên hôm nay</h2>
+                                <a href="#tasks" class="view-all-link text-red link-tab-switch" data-tab-target="tasks">Xem tất cả</a>
+                            </div>
+                            <div class="card-body">
+                                <ul class="task-list-simple" id="dashboard-tasks-list">
+                                    <!-- Dynamically injected -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SECTION: CUSTOMERS -->
+                <section id="tab-customers" class="tab-content">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="page-title">Danh mục khách hàng</h1>
+                            <p class="page-subtitle">Quản lý hồ sơ, tài sản và lịch sử tương tác khách hàng.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary btn-icon" id="add-customer-btn">
+                                <i data-lucide="user-plus"></i>
+                                <span>Thêm khách hàng</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Area -->
+                    <div class="card filter-card">
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label for="filter-segment">Hạng VIP</label>
+                                <select id="filter-segment">
+                                    <option value="all">Tất cả</option>
+                                    <option value="Diamond Elite">Diamond Elite</option>
+                                    <option value="Diamond">Diamond</option>
+                                    <option value="Gold">Gold</option>
+                                    <option value="Standard">Standard</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-type">Loại khách hàng</label>
+                                <select id="filter-type">
+                                    <option value="all">Tất cả</option>
+                                    <option value="Cá nhân">Cá nhân</option>
+                                    <option value="Doanh nghiệp">Doanh nghiệp</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-status">Trạng thái</label>
+                                <select id="filter-status">
+                                    <option value="all">Tất cả</option>
+                                    <option value="Active">Hoạt động</option>
+                                    <option value="Inactive">Tạm khóa</option>
+                                </select>
+                            </div>
+                            <div class="filter-group filter-search-inline">
+                                <label for="filter-search-name">Tìm kiếm</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="search"></i>
+                                    <input type="text" id="filter-search-name" placeholder="Tìm theo Tên hoặc CIF...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Table -->
+                    <div class="card table-card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table" id="customers-main-table">
+                                    <thead>
+                                        <tr>
+                                            <th>CIF</th>
+                                            <th>Khách hàng</th>
+                                            <th>Phân hạng</th>
+                                            <th>Tổng tài sản (AUM)</th>
+                                            <th>Tiền gửi tiết kiệm</th>
+                                            <th>Dư nợ cho vay</th>
+                                            <th>Trạng thái</th>
+                                            <th class="text-right">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically injected -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Pagination -->
+                            <div class="pagination-container">
+                                <span class="pagination-info">Hiển thị <span id="pag-start">1</span>-<span id="pag-end">10</span> trong <span id="pag-total">128</span> khách hàng</span>
+                                <div class="pagination-buttons">
+                                    <button class="btn-page" id="btn-page-prev" disabled><i data-lucide="chevron-left"></i></button>
+                                    <button class="btn-page active">1</button>
+                                    <button class="btn-page">2</button>
+                                    <button class="btn-page">3</button>
+                                    <button class="btn-page" id="btn-page-next"><i data-lucide="chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. SECTION: TRANSACTIONS -->
+                <section id="tab-transactions" class="tab-content">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="page-title">Nhật ký giao dịch</h1>
+                            <p class="page-subtitle">Giám sát các biến động số dư và giao dịch tài chính lớn.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary btn-icon" id="new-transaction-btn">
+                                <i data-lucide="plus"></i>
+                                <span>Tạo giao dịch</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Filters -->
+                    <div class="card filter-card">
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label for="tx-filter-type">Loại giao dịch</label>
+                                <select id="tx-filter-type">
+                                    <option value="all">Tất cả các loại</option>
+                                    <option value="Tiết kiệm">Mở sổ tiết kiệm</option>
+                                    <option value="Chuyển tiền">Chuyển khoản</option>
+                                    <option value="Giải ngân">Giải ngân tín dụng</option>
+                                    <option value="Thu nợ">Thu nợ vay</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="tx-filter-status">Trạng thái</label>
+                                <select id="tx-filter-status">
+                                    <option value="all">Tất cả</option>
+                                    <option value="Thành công">Thành công</option>
+                                    <option value="Chờ duyệt">Chờ duyệt</option>
+                                    <option value="Thất bại">Thất bại</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="tx-filter-amount">Hạn mức tiền</label>
+                                <select id="tx-filter-amount">
+                                    <option value="all">Tất cả</option>
+                                    <option value="large">Từ 1 tỷ VND trở lên</option>
+                                    <option value="medium">Từ 100tr - dưới 1 tỷ</option>
+                                    <option value="small">Dưới 100 triệu</option>
+                                </select>
+                            </div>
+                            <div class="filter-group filter-search-inline">
+                                <label for="tx-filter-search">Tìm kiếm</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="search"></i>
+                                    <input type="text" id="tx-filter-search" placeholder="Tên khách hàng, mã GD...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Table -->
+                    <div class="card table-card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table" id="transactions-main-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Mã GD</th>
+                                            <th>Khách hàng</th>
+                                            <th>Loại giao dịch</th>
+                                            <th>Số tài khoản</th>
+                                            <th>Số tiền</th>
+                                            <th>Thời gian</th>
+                                            <th>Trạng thái</th>
+                                            <th>Nội dung</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically injected -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SECTION: TASKS & LEADS -->
+                <section id="tab-tasks" class="tab-content">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="page-title">Công việc & Leads cơ hội</h1>
+                            <p class="page-subtitle">Theo dõi quá trình tư vấn dịch vụ và giải quyết công việc chăm sóc khách hàng.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary btn-icon" id="add-task-btn">
+                                <i data-lucide="plus-circle"></i>
+                                <span>Thêm cơ hội / Việc cần làm</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Board -->
+                    <div class="kanban-board-wrapper">
+                        <!-- Column 1: Leads / Tiếp Cận -->
+                        <div class="kanban-column" data-status="Tiếp cận">
+                            <div class="kanban-column-header">
+                                <span class="column-badge badge-blue" id="count-tiepcan">0</span>
+                                <h3>Tiếp cận & Khai thác</h3>
+                            </div>
+                            <div class="kanban-cards-container" id="kanban-tiepcan">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Tư vấn & Đàm phán -->
+                        <div class="kanban-column" data-status="Tư vấn">
+                            <div class="kanban-column-header">
+                                <span class="column-badge badge-warning" id="count-tuvan">0</span>
+                                <h3>Tư vấn & Đề xuất</h3>
+                            </div>
+                            <div class="kanban-cards-container" id="kanban-tuvan">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Hồ sơ / Thẩm định -->
+                        <div class="kanban-column" data-status="Thẩm định">
+                            <div class="kanban-column-header">
+                                <span class="column-badge badge-purple" id="count-thamdinh">0</span>
+                                <h3>Hồ sơ & Thẩm định</h3>
+                            </div>
+                            <div class="kanban-cards-container" id="kanban-thamdinh">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Column 4: Hoàn thành / Ký kết -->
+                        <div class="kanban-column" data-status="Hoàn thành">
+                            <div class="kanban-column-header">
+                                <span class="column-badge badge-green" id="count-hoanthanh">0</span>
+                                <h3>Ký kết & Hoàn thành</h3>
+                            </div>
+                            <div class="kanban-cards-container" id="kanban-hoanthanh">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. SECTION: ANALYTICS -->
+                <section id="tab-analytics" class="tab-content">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="page-title">Báo cáo hiệu suất & Phân tích</h1>
+                            <p class="page-subtitle">Phân tích sâu dữ liệu khách hàng, tỷ lệ chuyển đổi và doanh số của phòng ban.</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="analytics-grid">
+                        <!-- Chart 1: Core products comparison -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Cơ cấu dư nợ và tiền gửi theo phân khúc</h2>
+                            </div>
+                            <div class="card-body chart-container-wrapper">
+                                <canvas id="productSegmentBalanceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Lead conversion rate funnel -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Phễu chuyển đổi cơ hội bán hàng (Leads)</h2>
+                            </div>
+                            <div class="card-body chart-container-wrapper">
+                                <canvas id="leadConversionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 3: RM Performance -->
+                        <div class="card chart-card full-width-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Chỉ tiêu hoàn thành KPI của các RM phụ trách</h2>
+                            </div>
+                            <div class="card-body chart-container-wrapper-large">
+                                <canvas id="rmKPIChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS & SLIDE-OVERS ==================== -->
+
+    <!-- SLIDE-OVER: Customer Detail Profile -->
+    <div class="slideover-backdrop hidden" id="customer-profile-slideover-backdrop">
+        <div class="slideover-container" id="customer-profile-slideover">
+            <div class="slideover-header">
+                <div class="slideover-title-group">
+                    <h2 id="so-cust-name">Nguyễn Văn A</h2>
+                    <div class="flex-align-center">
+                        <span class="badge" id="so-cust-vip">Diamond Elite</span>
+                        <span class="so-cif-label">CIF: <strong id="so-cust-cif">12345678</strong></span>
+                    </div>
+                </div>
+                <button class="icon-btn close-btn" id="close-customer-profile-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="slideover-body">
+                <!-- Tabs within Profile -->
+                <div class="slideover-tabs">
+                    <button class="so-tab-btn active" data-so-tab="general">Thông tin chung</button>
+                    <button class="so-tab-btn" data-so-tab="fin-products">Sản phẩm sử dụng</button>
+                    <button class="so-tab-btn" data-so-tab="transactions">Lịch sử giao dịch</button>
+                    <button class="so-tab-btn" data-so-tab="activities">Nhật ký chăm sóc</button>
+                </div>
+
+                <!-- Profile Tab Contents -->
+                <!-- Tab: General -->
+                <div class="so-tab-content active" id="so-tab-general">
+                    <div class="profile-info-grid">
+                        <div class="info-group">
+                            <span class="info-label">Điện thoại</span>
+                            <span class="info-value" id="so-cust-phone">0901234567</span>
+                        </div>
+                        <div class="info-group">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" id="so-cust-email">nva@gmail.com</span>
+                        </div>
+                        <div class="info-group">
+                            <span class="info-label">Loại khách hàng</span>
+                            <span class="info-value" id="so-cust-type">Cá nhân</span>
+                        </div>
+                        <div class="info-group">
+                            <span class="info-label">RM Phụ trách</span>
+                            <span class="info-value" id="so-cust-rm">Trần Minh Hoàng</span>
+                        </div>
+                        <div class="info-group full-width">
+                            <span class="info-label">Địa chỉ</span>
+                            <span class="info-value" id="so-cust-address">123 Phố Huế, Quận Hai Bà Trưng, Hà Nội</span>
+                        </div>
+                        <div class="info-group full-width">
+                            <span class="info-label">Ghi chú đặc biệt</span>
+                            <span class="info-value text-red" id="so-cust-notes">Khách hàng thường thích đầu tư các chứng chỉ tiền gửi kỳ hạn ngắn. Ưu tiên gọi điện thoại buổi sáng.</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-summary-cards">
+                        <div class="p-card bg-red-opacity">
+                            <span class="p-card-label">Tổng AUM</span>
+                            <h4 class="p-card-val" id="so-cust-total-aum">15.5 Tỷ VND</h4>
+                        </div>
+                        <div class="p-card">
+                            <span class="p-card-label">Tiền gửi</span>
+                            <h4 class="p-card-val text-green" id="so-cust-deposit-bal">10.0 Tỷ VND</h4>
+                        </div>
+                        <div class="p-card">
+                            <span class="p-card-label">Tiền vay</span>
+                            <h4 class="p-card-val text-yellow" id="so-cust-loan-bal">5.5 Tỷ VND</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Financial Products -->
+                <div class="so-tab-content" id="so-tab-fin-products">
+                    <h3 class="inner-section-title">Chi tiết tài sản & Sản phẩm</h3>
+                    <div class="product-list-details">
+                        <div class="product-detail-item">
+                            <div class="prod-icon"><i data-lucide="credit-card"></i></div>
+                            <div class="prod-details">
+                                <span class="prod-name">Tài khoản Thanh toán (CASA)</span>
+                                <span class="prod-id">STK: 19034567890012</span>
+                            </div>
+                            <div class="prod-balance" id="so-prod-casa">520,000,000 VND</div>
+                        </div>
+                        <div class="product-detail-item">
+                            <div class="prod-icon"><i data-lucide="piggy-bank"></i></div>
+                            <div class="prod-details">
+                                <span class="prod-name">Sổ tiết kiệm kỳ hạn 12 tháng</span>
+                                <span class="prod-id">Mã sổ: FD987452</span>
+                            </div>
+                            <div class="prod-balance" id="so-prod-deposit">9,480,000,000 VND</div>
+                        </div>
+                        <div class="product-detail-item">
+                            <div class="prod-icon"><i data-lucide="landmark"></i></div>
+                            <div class="prod-details">
+                                <span class="prod-name">Vay mua xe thế chấp căn hộ</span>
+                                <span class="prod-id">Mã khế ước: LN124856</span>
+                            </div>
+                            <div class="prod-balance text-orange" id="so-prod-loan">-5,500,000,000 VND</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Transactions -->
+                <div class="so-tab-content" id="so-tab-transactions">
+                    <h3 class="inner-section-title">Lịch sử giao dịch gần đây</h3>
+                    <div class="table-responsive">
+                        <table class="data-table-sm" id="customer-profile-tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã GD</th>
+                                    <th>Loại</th>
+                                    <th>Số tiền</th>
+                                    <th>Thời gian</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab: Care Activities -->
+                <div class="so-tab-content" id="so-tab-activities">
+                    <div class="flex-space-between-align-center mb-4">
+                        <h3 class="inner-section-title">Nhật ký hoạt động & Tương tác</h3>
+                        <button class="btn btn-sm btn-secondary" id="add-interaction-btn"><i data-lucide="plus"></i> Thêm tương tác</button>
+                    </div>
+                    
+                    <!-- Interaction Form (Collapsible) -->
+                    <form id="interaction-form" class="interaction-form-box hidden">
+                        <div class="form-group-grid">
+                            <div class="form-field">
+                                <label for="int-type">Hình thức</label>
+                                <select id="int-type" required>
+                                    <option value="Gọi điện">Gọi điện thoại</option>
+                                    <option value="Gặp trực tiếp">Gặp trực tiếp</option>
+                                    <option value="Email">Gửi Email</option>
+                                    <option value="Zalo/Viber">Chat qua OTT (Zalo/Viber)</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="int-date">Thời gian</label>
+                                <input type="datetime-local" id="int-date" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="int-content">Nội dung cuộc trao đổi</label>
+                            <textarea id="int-content" rows="3" placeholder="Ghi chú kết quả tư vấn, ý kiến khách hàng..." required></textarea>
+                        </div>
+                        <div class="form-actions-right">
+                            <button type="button" class="btn btn-sm btn-ghost" id="cancel-interaction-btn">Hủy</button>
+                            <button type="submit" class="btn btn-sm btn-primary">Lưu tương tác</button>
+                        </div>
+                    </form>
+
+                    <!-- Timeline -->
+                    <div class="timeline-container" id="customer-activities-timeline">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+            </div>
+            <div class="slideover-footer">
+                <button class="btn btn-secondary" id="so-edit-customer-btn">Chỉnh sửa hồ sơ</button>
+                <button class="btn btn-ghost text-red" id="so-delete-customer-btn">Xóa khách hàng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Add / Edit Customer -->
+    <div class="modal-backdrop hidden" id="customer-modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="cust-modal-title">Thêm khách hàng mới</h2>
+                <button class="icon-btn close-btn" id="close-customer-modal-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="customer-form">
+                <input type="hidden" id="cust-id-hidden">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="cust-name">Tên khách hàng <span class="required">*</span></label>
+                            <input type="text" id="cust-name" placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-cif">Số CIF (Mã KH) <span class="required">*</span></label>
+                            <input type="text" id="cust-cif" placeholder="8 chữ số (VD: 87654321)" required pattern="^[0-9]{8}$">
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-phone">Số điện thoại <span class="required">*</span></label>
+                            <input type="tel" id="cust-phone" placeholder="0901234567" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-email">Email <span class="required">*</span></label>
+                            <input type="email" id="cust-email" placeholder="email@domain.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-segment">Phân hạng VIP</label>
+                            <select id="cust-segment">
+                                <option value="Standard">Standard</option>
+                                <option value="Gold">Gold</option>
+                                <option value="Diamond">Diamond</option>
+                                <option value="Diamond Elite">Diamond Elite</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-type">Phân loại</label>
+                            <select id="cust-type">
+                                <option value="Cá nhân">Cá nhân</option>
+                                <option value="Doanh nghiệp">Doanh nghiệp</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-deposit">Tiền gửi ban đầu (VND)</label>
+                            <input type="number" id="cust-deposit" value="0" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-loan">Dư nợ tín dụng ban đầu (VND)</label>
+                            <input type="number" id="cust-loan" value="0" min="0">
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="cust-address">Địa chỉ</label>
+                            <input type="text" id="cust-address" placeholder="Số nhà, Tên đường, Quận, Thành phố">
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="cust-notes">Ghi chú & Sở thích</label>
+                            <textarea id="cust-notes" rows="2" placeholder="Ghi chú đặc thù về khách hàng..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" id="cancel-customer-modal-btn">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary" id="save-customer-btn">Lưu thông tin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add/Execute Transaction -->
+    <div class="modal-backdrop hidden" id="transaction-modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Tạo yêu cầu giao dịch tài chính</h2>
+                <button class="icon-btn close-btn" id="close-transaction-modal-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="transaction-form">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-field full-width">
+                            <label for="tx-cust-cif">Chọn Khách hàng <span class="required">*</span></label>
+                            <select id="tx-cust-cif" required>
+                                <!-- Injected dynamically from customer list -->
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="tx-type">Loại giao dịch <span class="required">*</span></label>
+                            <select id="tx-type" required>
+                                <option value="Tiết kiệm">Mở sổ tiết kiệm</option>
+                                <option value="Chuyển tiền">Chuyển khoản</option>
+                                <option value="Giải ngân">Giải ngân tín dụng</option>
+                                <option value="Thu nợ">Thu nợ vay</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="tx-amount">Số tiền (VND) <span class="required">*</span></label>
+                            <input type="number" id="tx-amount" min="100000" placeholder="Số tiền giao dịch" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="tx-account">Số tài khoản / Số sổ</label>
+                            <input type="text" id="tx-account" placeholder="Nhập STK thụ hưởng / Số sổ tiết kiệm">
+                        </div>
+                        <div class="form-field">
+                            <label for="tx-status">Trạng thái lập</label>
+                            <select id="tx-status">
+                                <option value="Thành công">Thành công (Đã duyệt)</option>
+                                <option value="Chờ duyệt">Chờ duyệt (Lên tờ trình)</option>
+                            </select>
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="tx-description">Nội dung giao dịch <span class="required">*</span></label>
+                            <textarea id="tx-description" rows="2" placeholder="Ví dụ: Chuyển tiền tất toán hợp đồng tiết kiệm..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" id="cancel-transaction-modal-btn">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary">Lập giao dịch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add/Edit Kanban Task & Lead -->
+    <div class="modal-backdrop hidden" id="task-modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="task-modal-title">Thêm cơ hội bán hàng / Nhiệm vụ mới</h2>
+                <button class="icon-btn close-btn" id="close-task-modal-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id-hidden">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-field full-width">
+                            <label for="task-cust-cif">Chọn Khách hàng liên quan <span class="required">*</span></label>
+                            <select id="task-cust-cif" required>
+                                <!-- Injected dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="task-title">Tên nhiệm vụ / Cơ hội <span class="required">*</span></label>
+                            <input type="text" id="task-title" placeholder="Ví dụ: Tư vấn gói vay mua biệt thự Vinhomes" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="task-stage">Giai đoạn</label>
+                            <select id="task-stage">
+                                <option value="Tiếp cận">Tiếp cận & Khai thác</option>
+                                <option value="Tư vấn">Tư vấn & Đề xuất</option>
+                                <option value="Thẩm định">Hồ sơ & Thẩm định</option>
+                                <option value="Hoàn thành">Ký kết & Hoàn thành</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="task-priority">Độ ưu tiên</label>
+                            <select id="task-priority">
+                                <option value="Thấp">Thấp</option>
+                                <option value="Trung bình" selected>Trung bình</option>
+                                <option value="Cao">Cao</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="task-value">Giá trị dự kiến (AUM/Vay - VND)</label>
+                            <input type="number" id="task-value" min="0" placeholder="Ví dụ: 3000000000">
+                        </div>
+                        <div class="form-field">
+                            <label for="task-due">Hạn hoàn thành</label>
+                            <input type="date" id="task-due" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="task-rm">RM chịu trách nhiệm</label>
+                            <input type="text" id="task-rm" value="Trần Minh Hoàng" readonly class="input-readonly">
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="task-description">Mô tả công việc</label>
+                            <textarea id="task-description" rows="3" placeholder="Chi tiết yêu cầu, bước tiếp theo cần thực hiện..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" id="cancel-task-modal-btn">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary" id="save-task-btn">Lưu nhiệm vụ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Application Logic Modules -->
+    <script src="js/data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

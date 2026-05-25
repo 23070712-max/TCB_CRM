@@ -1,0 +1,15 @@
+# Ignore Portable Git installation
+git_portable/
+PortableGit.exe
+
+# Ignore IDE settings & cache
+.gemini/
+.vscode/
+.idea/
+
+# Ignore system files
+Thumbs.db
+.DS_Store
+
+# Ignore log files
+*.log
